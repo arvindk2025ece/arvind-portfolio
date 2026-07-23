@@ -408,30 +408,81 @@
   .proj-desc{ font-size:14.5px; color:var(--ink-soft); line-height:1.7; }
 
   /* ---------- CERTIFICATIONS ---------- */
-  .cert-list{ display:flex; flex-direction:column; }
-  .cert{
+  .cert-list{ display:flex; flex-direction:column; gap:14px; }
+  .cert-item{
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:var(--surface);
+    padding:22px 26px;
+    cursor:default;
+    transition:border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+  }
+  .cert-item:hover{
+    border-color:var(--accent);
+    transform:translateY(-2px);
+    box-shadow:0 10px 26px rgba(31,36,33,0.07);
+  }
+  .cert-main{
     display:flex;
     align-items:center;
-    gap:14px;
-    padding:16px 0;
-    border-bottom:1px solid var(--line);
+    gap:18px;
   }
-  .cert:last-child{ border-bottom:none; }
   .cert-check{
-    width:22px;height:22px;
+    width:30px;height:30px;
     border-radius:50%;
     border:1px solid var(--accent-2);
     display:flex;align-items:center;justify-content:center;
     flex-shrink:0;
     color:var(--accent-2);
-    font-size:12px;
+    font-size:14px;
   }
-  .cert-name{ font-size:15px; font-weight:500; }
+  .cert-info{ flex:1; min-width:0; }
+  .cert-name{ font-size:17px; font-weight:600; }
   .cert-issuer{
-    margin-left:auto;
     font-family:'Space Mono',monospace;
-    font-size:11.5px;
+    font-size:12px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
     color:var(--ink-soft);
+    margin-top:4px;
+  }
+  .cert-demo{
+    flex-shrink:0;
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    letter-spacing:.04em;
+    text-decoration:none;
+    color:var(--accent);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:8px 16px;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .cert-demo:hover{ border-color:var(--accent); background:var(--surface-2); }
+  .cert-desc{
+    display:grid;
+    grid-template-rows:0fr;
+    opacity:0;
+    transition:grid-template-rows .3s ease, opacity .25s ease, margin-top .3s ease;
+  }
+  .cert-item:hover .cert-desc,
+  .cert-item:focus-within .cert-desc{
+    grid-template-rows:1fr;
+    opacity:1;
+    margin-top:14px;
+  }
+  .cert-desc-inner{ overflow:hidden; }
+  .cert-desc-inner p{
+    margin:0;
+    padding-top:14px;
+    border-top:1px solid var(--line);
+    font-size:14px;
+    line-height:1.7;
+    color:var(--ink-soft);
+  }
+  @media (max-width:560px){
+    .cert-main{ flex-wrap:wrap; }
+    .cert-demo{ order:3; margin-left:48px; }
   }
 
   /* ---------- CONTACT BAND ---------- */
@@ -534,7 +585,7 @@
 
             <div class="stats">
               <div class="stat"><div class="num">8.48</div><div class="lbl">CGPA</div></div>
-              <div class="stat"><div class="num">05</div><div class="lbl">Certifications</div></div>
+              <div class="stat"><div class="num">03</div><div class="lbl">Certifications</div></div>
               <div class="stat"><div class="num">2029</div><div class="lbl">Graduating</div></div>
             </div>
           </div>
@@ -623,11 +674,53 @@
         <p class="eyebrow">05 — Certifications</p>
         <h2 class="sec-title">Credentials</h2>
         <div class="cert-list">
-          <div class="cert"><span class="cert-check">✓</span><span class="cert-name">C Programming</span><span class="cert-issuer">Infosys Springboard</span></div>
-          <div class="cert"><span class="cert-check">✓</span><span class="cert-name">Python for Beginners</span><span class="cert-issuer">Great Learning Academy</span></div>
-          <div class="cert"><span class="cert-check">✓</span><span class="cert-name">Java Programming Basics</span><span class="cert-issuer">SoloLearn</span></div>
-          <div class="cert"><span class="cert-check">✓</span><span class="cert-name">Web Development Fundamentals</span><span class="cert-issuer">Coursera</span></div>
-          <div class="cert"><span class="cert-check">✓</span><span class="cert-name">Programming Essentials in Python</span><span class="cert-issuer">Cisco Networking Academy</span></div>
+          <div class="cert-item">
+            <div class="cert-main">
+              <span class="cert-check">✓</span>
+              <div class="cert-info">
+                <div class="cert-name">The Joy of Computing using Python</div>
+                <div class="cert-issuer">NPTEL</div>
+              </div>
+              <a class="cert-demo" href="https://drive.google.com/file/d/14uIsOsQ2IVVn5siW_Cey7q0NbI6y6YxL/view?usp=sharing" target="_blank" rel="noopener">View</a>
+            </div>
+            <div class="cert-desc">
+              <div class="cert-desc-inner">
+                <p>NPTEL certification covering Python programming fundamentals, problem-solving, and computational thinking through applied exercises.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-item">
+            <div class="cert-main">
+              <span class="cert-check">✓</span>
+              <div class="cert-info">
+                <div class="cert-name">SQL (Intermediate)</div>
+                <div class="cert-issuer">HackerRank</div>
+              </div>
+              <a class="cert-demo" href="https://drive.google.com/file/d/1tbrxWp2wSW6MxfKgG5M9TnQlZpbXFieM/view?usp=sharing" target="_blank" rel="noopener">View</a>
+            </div>
+            <div class="cert-desc">
+              <div class="cert-desc-inner">
+                <p>HackerRank certification validating intermediate SQL skills, including joins, subqueries, and aggregate functions.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-item">
+            <div class="cert-main">
+              <span class="cert-check">✓</span>
+              <div class="cert-info">
+                <div class="cert-name">SQL (Basic)</div>
+                <div class="cert-issuer">HackerRank</div>
+              </div>
+              <a class="cert-demo" href="https://drive.google.com/file/d/1-w6rBRc6xHqFnsz3fAXtCsQy6aS5w13q/view?usp=sharing" target="_blank" rel="noopener">View</a>
+            </div>
+            <div class="cert-desc">
+              <div class="cert-desc-inner">
+                <p>HackerRank certification validating foundational SQL skills, including queries, filtering, and basic data operations.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </div>
